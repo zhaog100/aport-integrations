@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "APort Policy",
+  "scopeName": "source.aport",
+  "patterns": [
+    { "include": "#keywords" },
+    { "include": "#strings" },
+    { "include": "#comments" }
+  ],
+  "repository": {
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.aport", "match": "\\b(version|name|description|effect|actions|resources|conditions|context|operator|field|value|type)\\b(?=\\s*:)" },
+        { "name": "constant.language.aport", "match": "\\b(allow|deny|eq|neq|in|not_in|contains)\\b" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.json",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.json", "match": "\\\\." }]
+    },
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.aport", "match": "#.*$" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "APort Policy": {
+    "prefix": "aport-policy",
+    "body": [
+      "{",
+      "  \"version\": \"1.0\",",
+      "  \"name\": \"${1:my-policy}\",",
+      "  \"description\": \"${2:Policy description}\",",
+      "  \"effect\": \"${3|allow,deny|}\",",
+      "  \"actions\": [\"${4:read}\"],",
+      "  \"resources\": [\"${5:*}\"],",
+      "  \"conditions\": {",
+      "    \"context\": [${6}]",
+      "  }",
+      "}"
+    ],
+    "description": "APort policy template"
+  },
+  "APort Context": {
+    "prefix": "aport-context",
+    "body": [
+      "{",
+      "  \"type\": \"${1:attribute}\",",
+      "  \"field\": \"${2:agent.role}\",",
+      "  "operator": \"${3|eq,neq,in,not_in,contains|}\",",
+      "  \"value\": \"${4}\"",
+      "}"
+    ],
+    "description": "APort context condition"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "aport-vscode",
+  "displayName": "APort Policy Development",
+  "description": "VS Code extension for APort policy development, verification and testing",
+  "version": "0.1.0",
+  "publisher": "aport",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Snippets", "Debuggers"],
+  "activationEvents": ["onCommand:aport.verifyPolicy"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "aport.verifyPolicy", "title": "APort: Verify Policy", "category": "APort" },
+      { "command": "aport.testAgent", "title": "APort: Test Agent Passport", "category": "APort" },
+      { "command": "aport.createPolicy", "title": "APort: Create Policy Template", "category": "APort" }
+    ],
+    "snippets": [
+      { "language": "json", "path": "./snippets/aport.json" }
+    ],
+    "configuration": {
+      "title": "APort",
+      "properties": {
+        "aport.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.aport.io",
+          "description": "APort API base URL"
+        },
+        "aport.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "APort API key for authenticated requests"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
